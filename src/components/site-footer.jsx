@@ -1,9 +1,15 @@
-
+"use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FaInstagram, FaFacebookF } from "react-icons/fa";
 
 export default function SiteFooter() {
+    const [currentYear, setCurrentYear] = useState("");
+
+    useEffect(() => {
+        setCurrentYear(String(new Date().getFullYear()));
+    }, []);
     return (
         <footer className="border-t border-main bg-surface">
             <div className="mx-auto grid max-w-[1320px] gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-10">
@@ -59,7 +65,7 @@ export default function SiteFooter() {
 
             <div className="border-t border-main px-6 py-6">
                 <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-3 text-xs text-muted md:flex-row">
-                    <p>© {new Date().getFullYear()} Pots & Kettles. All rights reserved.</p>
+                    <p>© {currentYear} Pots & Kettles. All rights reserved.</p>
                     <p>Crafted with passion. Served with love.</p>
                 </div>
             </div>
