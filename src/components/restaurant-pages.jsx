@@ -269,8 +269,21 @@ const reservationSchema = Yup.object({
     notes: Yup.string(),
 });
 
+
 export function ReservationPage() {
-    const today = new Date().toISOString().split("T")[0];
+    const [today, setToday] = useState("");
+
+    useEffect(() => {
+        const currentDate = new Date();
+        const localDate = [
+            currentDate.getFullYear(),
+            String(currentDate.getMonth() + 1).padStart(2, "0"),
+            String(currentDate.getDate()).padStart(2, "0"),
+        ].join("-");
+
+        setToday(localDate);
+    }, []);
+
 
     return (
         <CustomerLayout>
