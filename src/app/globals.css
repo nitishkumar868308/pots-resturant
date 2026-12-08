@@ -1,26 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f3;
+  --foreground: #28251f;
+  --surface: #ffffff;
+  --surface-soft: #f1ede4;
+  --gold: #bd9957;
+  --gold-dark: #9c793b;
+  --muted: #817b70;
+  --border: #e9e3d8;
+}
+
+.dark {
+  --background: #191815;
+  --foreground: #f5f0e6;
+  --surface: #24221e;
+  --surface-soft: #302c25;
+  --gold: #d5b36f;
+  --gold-dark: #e1c58a;
+  --muted: #aaa397;
+  --border: #3d382f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Playfair Display", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "DM Sans", sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--gold);
+  color: #ffffff;
+}
+
+.font-display {
+  font-family: "Playfair Display", serif;
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.bg-main {
+  background: var(--background);
+}
+
+.bg-surface {
+  background: var(--surface);
+}
+
+.border-main {
+  border-color: var(--border);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.gold-button {
+  background: var(--gold);
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.gold-button:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+}
+
+.outline-button {
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  transition: all 0.3s ease;
+}
+
+.dark .outline-button {
+  color: var(--gold);
+}
+
+.outline-button:hover {
+  background: var(--gold);
+  color: white;
+}
+
+.section-padding {
+  padding: 100px max(6%, calc((100% - 1320px) / 2));
+}
+
+.image-hover img {
+  transition: transform 0.7s cubic-bezier(.2, .8, .2, 1);
+}
+
+.image-hover:hover img {
+  transform: scale(1.06);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.9s ease both;
+}
+
+@keyframes slowFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: slowFloat 5s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 70px 6%;
+  }
 }
